@@ -1,0 +1,70 @@
+{
+  "name": "@aplo/bank-parsers",
+  "version": "0.1.0",
+  "description": "Модульный парсер банковских выписок (.xlsx/.csv) с pluggable bank-specific формат-детекторами. Сейчас в составе: СберБизнес (production-ready), Альфа/ВТБ/Тинькофф/1С (stubs), generic heuristic fallback.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./banks/sber-business": {
+      "types": "./dist/banks/sber-business.d.ts",
+      "import": "./dist/banks/sber-business.js"
+    },
+    "./banks/generic": {
+      "types": "./dist/banks/generic.d.ts",
+      "import": "./dist/banks/generic.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "bank",
+    "statement",
+    "parser",
+    "xlsx",
+    "csv",
+    "sber",
+    "sberbusiness",
+    "arbitration",
+    "bankruptcy",
+    "russia",
+    "fz-127"
+  ],
+  "author": "Zaur (Aplo) <zaurbec@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zaurrex1/AploBankParsers.git"
+  },
+  "homepage": "https://github.com/Zaurrex1/AploBankParsers#readme",
+  "bugs": {
+    "url": "https://github.com/Zaurrex1/AploBankParsers/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "xlsx": "^0.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^4.0.0",
+    "xlsx": "^0.18.5"
+  }
+}
